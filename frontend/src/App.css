@@ -1,0 +1,284 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f7fb;
+  color: #222;
+}
+
+.container {
+  max-width: 1100px;
+  width: 90%;
+  margin: 40px auto;
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  min-height: 85vh;
+}
+
+/* Main heading */
+h1 {
+  text-align: center;
+  font-size: 36px;
+  margin: 10px 0 30px;
+}
+
+h2 {
+  text-align: center;
+  margin: 25px 0 15px;
+}
+
+/* Search section */
+.search-box {
+  display: flex;
+  gap: 12px;
+  max-width: 750px;
+  margin: 0 auto 35px;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 7px;
+}
+
+button {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 15px;
+  background: #eeeeee;
+  color: #222;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background: #dddddd;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Query History */
+.history-section {
+  max-width: 750px;
+  margin: 0 auto 35px;
+  text-align: center;
+}
+
+.history-section h2 {
+  margin-bottom: 15px;
+}
+
+.history-item {
+  width: 100%;
+  margin: 8px 0;
+}
+
+.history-item button {
+  width: 100%;
+  text-align: left;
+  padding: 14px 18px;
+  background: #f5f6fa;
+  border: 1px solid #e2e5eb;
+}
+
+.history-item button:hover {
+  background: #e9edf5;
+}
+
+.history-section > button {
+  margin-top: 12px;
+  background: #e8e8e8;
+}
+
+/* Generated SQL */
+.sql {
+  background: #f8f9fb;
+  padding: 16px;
+  border-radius: 7px;
+  border: 1px solid #ddd;
+  overflow-x: auto;
+  font-family: monospace;
+  font-size: 15px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Results table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background: white;
+}
+
+th,
+td {
+  border: 1px solid #ddd;
+  padding: 12px;
+  text-align: left;
+}
+
+th {
+  background: #f2f3f6;
+  font-weight: bold;
+}
+
+tbody tr:hover {
+  background: #f8f9fb;
+}
+
+/* Visualization */
+.visualization-section {
+  margin-top: 25px;
+  text-align: center;
+}
+
+.chart-section {
+  margin-top: 20px;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #e2e5eb;
+  border-radius: 8px;
+}
+
+.chart-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 20px 0;
+}
+
+.chart-controls label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+}
+
+.chart-controls select {
+  padding: 9px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: white;
+}
+
+.chart-container {
+  background: white;
+  padding: 20px;
+  margin-top: 15px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  height: 300px;
+}
+
+/* Responsive layout */
+@media (max-width: 600px) {
+  .container {
+    width: 95%;
+    padding: 15px;
+    margin: 15px auto;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  .search-box {
+    flex-direction: column;
+  }
+
+  .search-box button {
+    width: 100%;
+  }
+
+  .chart-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .chart-controls label {
+    justify-content: space-between;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+
+/* Pagination */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 20px;
+  padding: 15px;
+  background: #f8f9fb;
+  border: 1px solid #e2e5eb;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pagination-controls label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.pagination-controls select {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background: white;
+}
+
+.pagination-controls button {
+  padding: 9px 15px;
+}
+
+.pagination-controls button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .pagination {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pagination-controls {
+    justify-content: center;
+  }
+}
